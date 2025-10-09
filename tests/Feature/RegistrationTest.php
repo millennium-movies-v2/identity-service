@@ -79,4 +79,20 @@ class RegistrationTest extends TestCase
         $this->assertTrue(Hash::check($userData['password'], $user->password));
     }
 
+    public function test_registration_fails_for_duplicate_email()
+    {
+        $email = $this->faker->email();
+        User::factory()->create(['email' => $email]);
+
+        $userData = [
+            'forename' => $this->faker->firstName(),
+            'surname' => $this->faker->lastName(),
+            'email' => $email,
+            'password' => $this->faker->password(),
+        ];
+
+        $response = $this->postJson('/register', $userData);
+
+        $response->assertStatus(422);
+    }
 }
