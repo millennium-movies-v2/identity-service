@@ -75,7 +75,6 @@ class RegistrationTest extends TestCase
         $this->postJson('/register', $userData);
         $user = User::query()->where('email', $userData['email'])->first();
 
-
         $this->assertTrue(Hash::check($userData['password'], $user->password));
     }
 
@@ -115,13 +114,21 @@ class RegistrationTest extends TestCase
         ];
 
         $response = $this->postJson('/register', $userData);
+
         $response->assertJsonValidationErrors('email');
     }
 
     public function test_registration_fails_with_weak_password()
     {
-        $userData = ['forename' => $this->faker->firstName(), 'surname' => $this->faker->lastName(), 'email' => $this->faker->unique()->safeEmail(), 'password' => '123'];
+        $userData = [
+            'forename' => $this->faker->firstName(),
+            'surname' => $this->faker->lastName(),
+            'email' => $this->faker->unique()->safeEmail(),
+            'password' => '123'
+        ];
+
         $response = $this->postJson('/register', $userData);
+
         $response->assertJsonValidationErrors('password');
     }
 
