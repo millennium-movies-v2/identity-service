@@ -118,6 +118,13 @@ class RegistrationTest extends TestCase
         $response->assertJsonValidationErrors('email');
     }
 
+    public function test_registration_fails_with_weak_password()
+    {
+        $userData = ['forename' => $this->faker->firstName(), 'surname' => $this->faker->lastName(), 'email' => $this->faker->unique()->safeEmail(), 'password' => '123'];
+        $response = $this->postJson('/register', $userData);
+        $response->assertJsonValidationErrors('password');
+    }
+
     public function test_registration_fails_for_duplicate_email()
     {
         $email = $this->faker->email();
