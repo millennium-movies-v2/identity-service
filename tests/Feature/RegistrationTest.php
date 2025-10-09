@@ -23,4 +23,27 @@ class RegistrationTest extends TestCase
 
         $response->assertStatus(201);
     }
+
+    public function test_registration_returns_user_json_structure()
+    {
+        $userData = [
+            'forename' => $this->faker->firstName(),
+            'surname' => $this->faker->lastName(),
+            'email' => $this->faker->unique()->safeEmail(),
+            'password' => $this->faker->password(),
+        ];
+
+        $response = $this->postJson('/register', $userData);
+
+        $response->assertJsonStructure([
+            'user' =>
+                [
+                    'id',
+                    'forename',
+                    'surname',
+                    'email'
+                ],
+            'token'
+        ]);
+    }
 }
