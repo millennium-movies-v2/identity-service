@@ -46,4 +46,19 @@ class RegistrationTest extends TestCase
             'token'
         ]);
     }
+
+    public function test_registration_saves_user_in_database()
+    {
+        $userData = [
+            'forename' => $this->faker->firstName(),
+            'surname' => $this->faker->lastName(),
+            'email' => $this->faker->unique()->safeEmail(),
+            'password' => $this->faker->password(),
+        ];
+
+        $this->postJson('/register', $userData);
+
+        $this->assertDatabaseHas('users', ['email' => $userData['email']]);
+    }
+
 }
