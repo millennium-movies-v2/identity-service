@@ -18,17 +18,17 @@ assignees: ''
 
 ## Acceptance Criteria
 
-- [ ] **Given** [context] 
-**when** [event] 
-**then** [expected outcome]
+**[scenario name]**
+- **Given** [context]
+- **When** [event]  
+- **Then** [expected outcome] 
+- **And** [additional outcome]
 
-- [ ] **Given** [context] 
-**when** [event] 
-**then** [expected outcome]  
-
-- [ ] **Given** [context] 
-**when** [event] 
-**then** [expected outcome]
+**[scenario name]**
+- **Given** [context]
+- **When** [event]  
+- **Then** [expected outcome] 
+- **And** [additional outcome]
 
 ---
 
