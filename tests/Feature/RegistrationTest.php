@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Illuminate\Support\Facades\Hash;
 use Tests\TestCase;
 
 class RegistrationTest extends TestCase
@@ -59,6 +61,22 @@ class RegistrationTest extends TestCase
         $this->postJson('/register', $userData);
 
         $this->assertDatabaseHas('users', ['email' => $userData['email']]);
+    }
+
+    public function test_registration_hashes_password()
+    {
+        $userData = [
+            'forename' => $this->faker->firstName(),
+            'surname' => $this->faker->lastName(),
+            'email' => $this->faker->unique()->safeEmail(),
+            'password' => $this->faker->password(),
+        ];
+
+        $this->postJson('/register', $userData);
+        $user = User::query()->where('email', $userData['email'])->first();
+
+
+        $this->assertTrue(Hash::check($userData['password'], $user->password));
     }
 
 }
