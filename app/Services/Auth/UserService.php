@@ -22,7 +22,7 @@ class UserService
 
         $user = $this->userRepo->create($userData);
 
-        $token = $this->tokenService->generateAuthToken($user);
+        $token = $this->tokenService->generate($user);
 
         return [
             'user' => $user,

@@ -3,11 +3,12 @@
 namespace App\Services\Auth;
 
 use App\Models\User;
+use Tymon\JWTAuth\Facades\JWTAuth;
 
 class TokenService
 {
-    public function generateAuthToken(User $user): string
+    public function generate(User $user): string
     {
-        return $user->id . "auth_token";
+        return JWTAuth::fromUser($user);
     }
 }
