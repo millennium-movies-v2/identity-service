@@ -13,6 +13,7 @@ class RegisteredUserController extends Controller
     public function store(Request $request): Response|ResponseFactory
     {
         $request->validate([
+            'forename' => ['required', 'string', 'max:255'],
             'email' => ['unique:'.User::class],
         ]);
 
