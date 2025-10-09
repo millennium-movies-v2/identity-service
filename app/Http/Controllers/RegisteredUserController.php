@@ -2,14 +2,23 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Contracts\Routing\ResponseFactory;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Hash;
 
 class RegisteredUserController extends Controller
 {
     public function store(Request $request): Response|ResponseFactory
     {
+        User::query()->create([
+            'forename' => $request->forename,
+            'surname' => $request->surname,
+            'email' => $request->email,
+            'password' => $request->password,
+        ]);
+
         return response([
             'user' => [
                 'id' => 'id',
