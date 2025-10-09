@@ -27,7 +27,7 @@ class RegisterUserRequest extends FormRequest
             'forename' => ['required', 'string', 'max:255'],
             'surname' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:' . User::class],
-            'password' => ['required', Password::defaults()],
+            'password' => ['required', Password::min(6)->mixedCase()->symbols()->numbers()],
         ];
     }
 }
