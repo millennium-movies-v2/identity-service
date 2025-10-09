@@ -92,6 +92,19 @@ class RegistrationTest extends TestCase
         $response->assertJsonValidationErrors('forename');
     }
 
+    public function test_registration_fails_with_missing_surname()
+    {
+        $userData = [
+            'forename' => $this->faker->firstName(),
+            'surname' => '',
+            'email' => $this->faker->unique()->safeEmail(),
+            'password' => $this->faker->password(),
+        ];
+        $response = $this->postJson('/register', $userData);
+
+        $response->assertJsonValidationErrors('forename');
+    }
+
     public function test_registration_fails_for_duplicate_email()
     {
         $email = $this->faker->email();
