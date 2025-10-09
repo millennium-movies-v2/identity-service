@@ -12,6 +12,10 @@ class RegisteredUserController extends Controller
 {
     public function store(Request $request): Response|ResponseFactory
     {
+        $request->validate([
+            'email' => ['unique:'.User::class],
+        ]);
+
         User::query()->create([
             'forename' => $request->forename,
             'surname' => $request->surname,
