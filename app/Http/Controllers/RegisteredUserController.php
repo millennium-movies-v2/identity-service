@@ -16,7 +16,7 @@ class RegisteredUserController extends Controller
             'forename' => $request->forename,
             'surname' => $request->surname,
             'email' => $request->email,
-            'password' => $request->password,
+            'password' => Hash::make($request->password),
         ]);
 
         return response([
