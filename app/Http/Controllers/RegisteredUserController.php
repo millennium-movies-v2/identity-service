@@ -10,6 +10,15 @@ class RegisteredUserController extends Controller
 {
     public function store(Request $request): Response|ResponseFactory
     {
-        return response(status: 201);
+        return response([
+            'user' => [
+                'id' => 'id',
+                'forename' => 'forename',
+                'surname' => 'surname',
+                'email' => 'email',
+            ],
+            'token' => 'forename',
+        ],
+            status: 201);
     }
 }
