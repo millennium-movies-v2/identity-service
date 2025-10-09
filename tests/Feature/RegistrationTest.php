@@ -148,4 +148,19 @@ class RegistrationTest extends TestCase
 
         $response->assertStatus(422);
     }
+    public function test_registration_duplicate_email_returns_validation_error()
+    {
+        $email = $this->faker->email();
+        User::factory()->create(['email' => $email]);
+
+        $userData = [
+            'forename' => $this->faker->firstName(),
+            'surname' => $this->faker->lastName(),
+            'email' => $email,
+            'password' => $this->faker->password(),
+        ];
+
+        $response = $this->postJson('/register', $userData);
+        $response->assertJsonValidationErrors('email');
+    }
 }
