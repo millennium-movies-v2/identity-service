@@ -1,0 +1,15 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Contracts\Routing\ResponseFactory;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+
+class RegisteredUserController extends Controller
+{
+    public function store(Request $request): Response|ResponseFactory
+    {
+        return response(status: 201);
+    }
+}
