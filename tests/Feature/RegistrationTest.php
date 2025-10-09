@@ -79,6 +79,19 @@ class RegistrationTest extends TestCase
         $this->assertTrue(Hash::check($userData['password'], $user->password));
     }
 
+    public function test_registration_fails_with_missing_forename()
+    {
+        $userData = [
+            'forename' => '',
+            'surname' => $this->faker->lastName(),
+            'email' => $this->faker->unique()->safeEmail(),
+            'password' => $this->faker->password(),
+        ];
+        $response = $this->postJson('/register', $userData);
+
+        $response->assertJsonValidationErrors('forename');
+    }
+
     public function test_registration_fails_for_duplicate_email()
     {
         $email = $this->faker->email();
