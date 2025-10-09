@@ -102,7 +102,7 @@ class RegistrationTest extends TestCase
         ];
         $response = $this->postJson('/register', $userData);
 
-        $response->assertJsonValidationErrors('forename');
+        $response->assertJsonValidationErrors('surname');
     }
 
     public function test_registration_fails_for_duplicate_email()

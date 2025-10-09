@@ -14,6 +14,7 @@ class RegisteredUserController extends Controller
     {
         $request->validate([
             'forename' => ['required', 'string', 'max:255'],
+            'surname' => ['required', 'string', 'max:255'],
             'email' => ['unique:'.User::class],
         ]);
 
