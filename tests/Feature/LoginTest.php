@@ -24,4 +24,27 @@ class LoginTest extends TestCase
 
         $response->assertStatus(200);
     }
+
+    public function test_login_returns_user_json_structure()
+    {
+        $user = User::factory()->create();
+
+        $userData = [
+            'email' => $user->email,
+            'password' => $user->password,
+        ];
+
+        $response = $this->postJson('/login', $userData);
+
+        $response->assertJsonStructure([
+            'user' =>
+                [
+                    'id',
+                    'forename',
+                    'surname',
+                    'email'
+                ],
+            'token'
+        ]);
+    }
 }
