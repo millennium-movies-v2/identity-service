@@ -13,11 +13,13 @@ class LoginTest extends TestCase
 
     public function test_login_returns_200(): void
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create([
+            'password' => bcrypt('password'),
+        ]);
 
         $userData = [
             'email' => $user->email,
-            'password' => $user->password,
+            'password' => 'password',
         ];
 
         $response = $this->postJson("/login", $userData);
@@ -27,23 +29,24 @@ class LoginTest extends TestCase
 
     public function test_login_returns_user_json_structure()
     {
-        $user = User::factory()->create();
+        $user = User::factory()->create([
+            'password' => bcrypt('password'),
+        ]);
 
         $userData = [
             'email' => $user->email,
-            'password' => $user->password,
+            'password' => 'password',
         ];
 
         $response = $this->postJson('/login', $userData);
 
         $response->assertJsonStructure([
-            'user' =>
-                [
-                    'id',
-                    'forename',
-                    'surname',
-                    'email'
-                ],
+            'user' => [
+                'id',
+                'forename',
+                'surname',
+                'email'
+            ],
             'token'
         ]);
     }
