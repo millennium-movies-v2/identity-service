@@ -47,4 +47,16 @@ class LoginTest extends TestCase
             'token'
         ]);
     }
+
+    public function test_user_can_login()
+    {
+        $user = User::factory()->create();
+
+        $response = $this->postJson('/login', [
+            'email' => $user->email,
+            'password' => 'password',
+        ]);
+
+        $response->assertJsonStructure(['token']);
+    }
 }
