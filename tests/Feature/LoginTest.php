@@ -62,4 +62,16 @@ class LoginTest extends TestCase
 
         $response->assertJsonStructure(['token']);
     }
+
+    public function test_user_can_not_login_with_invalid_password()
+    {
+        $user = User::factory()->create();
+
+        $response = $this->postJson('/login', [
+            'email' => $user->email,
+            'password' => 'wrong-password',
+        ]);
+
+        $response->assertStatus(401);
+    }
 }
