@@ -3,6 +3,7 @@
 namespace App\Services\Auth;
 
 use App\Repositories\Contracts\IUserRepository;
+use Illuminate\Auth\AuthenticationException;
 use Illuminate\Support\Facades\Auth;
 
 class AuthService
@@ -14,16 +15,18 @@ class AuthService
     {
     }
 
+    /**
+     * @throws AuthenticationException
+     */
     public function login(array $credentials): array
     {
         if (!$token = Auth::attempt($credentials)) {
-            return ['success' => false, 'message' => 'Invalid credentials'];
+            throw new AuthenticationException('Invalid credentials.');
         }
 
         $user = Auth::user();
 
         return [
-            'success' => true,
             'user' => $user,
             'token' => $token
         ];
