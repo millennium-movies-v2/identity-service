@@ -2,31 +2,27 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\LoginRequest;
+use App\Services\Auth\AuthService;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class AuthenticatedSessionController extends Controller
 {
-    public function store(Request $request): JsonResponse
+    public function __construct(
+        protected AuthService $authService
+    )
     {
-        $credentials = $request->validate([
-            'email' => ['required', 'email'],
-            'password' => ['required'],
-        ]);
+    }
 
-        if (!$token = Auth::attempt($credentials)) {
-            return response()->json([
-                'message' => 'Invalid credentials',
-            ], 401);
+    public function store(LoginRequest $request): JsonResponse
+    {
+        $result = $this->authService->login($request->validated());
+
+        if (!$result['success']) {
+            return response()->json(['message' => $result['message']], 401);
         }
 
-        $data = [
-            'user' => Auth::user(),
-            'token' => $token
-        ];
-
-        return response()->json($data);
+        return response()->json($result);
     }
 
 }
