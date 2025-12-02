@@ -2,22 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\UserProfileResource;
+use App\Services\Auth\UserService;
 use Illuminate\Http\Request;
 
 class ProfileController extends Controller
 {
+    public function __construct(
+        private UserService $userService
+    ) {}
+
     public function show(Request $request)
     {
-        $user = $request->user();
+        $user = $this->userService->getAuthenticatedUser($request->user()->id);
 
-        return response()->json([
-            'data' =>[
-                'id' => $user->id,
-                'forename' => $user->forename,
-                'surname' => $user->surname,
-                'email' => $user->email,
-    ]
-    ]);
-
+        return new UserProfileResource($user);
     }
 }

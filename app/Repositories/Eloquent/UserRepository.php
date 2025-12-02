@@ -17,4 +17,9 @@ class UserRepository implements IUserRepository
     {
         return User::query()->where('email', $email)->first();
     }
+
+    function findById(string $id): User
+    {
+        return User::query()->findOrFail($id);
+    }
 }
