@@ -3,6 +3,7 @@
 namespace App\Services\Auth;
 
 use App\DTO\RegisterUserDTO;
+use App\Models\User;
 use App\Repositories\Contracts\IUserRepository;
 use Illuminate\Support\Facades\Hash;
 
@@ -28,6 +29,11 @@ class UserService
             'user' => $user,
             'token' => $token,
         ];
+    }
+
+    public function getAuthenticatedUser(string $id): ?User
+    {
+        return $this->userRepo->findById($id);
     }
 
 }
