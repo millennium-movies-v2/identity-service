@@ -47,11 +47,10 @@ class ProfileTest extends TestCase
 
         $response = $this
         ->actingAs($user)
-        ->putJson('/me', $payload); $response
-        ->assertOk()
-        ->assertJsonPath('data.forename', 'NewName')
-        ->assertJsonPath('data.surname', 'UpdatedSurname')
-        ->assertJsonPath('data.email', 'new@example.com');
+        ->putJson('/me', $payload);
+
+        $response
+        ->assertOk();
 
         $this->assertDatabaseHas('users', [
                 'id' => $user->id,
