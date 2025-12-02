@@ -2,44 +2,28 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\ProfileUpdateRequest;
 use App\Http\Resources\UserProfileResource;
 use App\Services\Auth\UserService;
 use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
-use App\Models\User;
 
 class ProfileController extends Controller
 {
     public function __construct(
-        private UserService $userService
+        protected UserService $userService
     ) {}
 
-    public function show(Request $request)
+    public function show(Request $request): UserProfileResource
     {
         $user = $this->userService->getAuthenticatedUser($request->user()->id);
 
         return new UserProfileResource($user);
     }
 
-    public function update(Request $request)
+    public function update(ProfileUpdateRequest $request): UserProfileResource
     {
-        $validated = $request->validate([
-            'forename' => ['required', 'string', 'max:255'],
-            'surname' => ['required', 'string', 'max:255'],
-            'email' => [
-                'required',
-                'string',
-                'lowercase',
-                'email',
-                'max:255',
-                Rule::unique(User::class)->ignore($request->user()->id),
-            ],
-        ]);
+        $user = $this->userService->updateProfile($request->user()->id, $request->dto());
 
-        $request->user()->fill($validated);
-
-        $request->user()->save();
-
-        return new UserProfileResource($request->user());
+        return new UserProfileResource($user);
     }
 }

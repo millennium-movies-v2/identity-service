@@ -3,6 +3,7 @@
 namespace App\Services\Auth;
 
 use App\DTO\RegisterUserDTO;
+use App\DTO\UpdateProfileDTO;
 use App\Models\User;
 use App\Repositories\Contracts\IUserRepository;
 use Illuminate\Support\Facades\Hash;
@@ -34,6 +35,11 @@ class UserService
     public function getAuthenticatedUser(string $id): ?User
     {
         return $this->userRepo->findById($id);
+    }
+
+    public function updateProfile(string $id, UpdateProfileDTO $data): User
+    {
+        return $this->userRepo->update($id, $data);
     }
 
 }
